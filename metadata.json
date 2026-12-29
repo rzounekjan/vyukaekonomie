@@ -1,0 +1,6 @@
+{
+  "name": "EkonAkademie",
+  "description": "Interaktivní česká výuková platforma ekonomie pro SŠ a VOŠ s 60minutovou simulací učitele, adaptivními kvízy, AI hodnocením výpočtů a simulátorem vlastní firmy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
