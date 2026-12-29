@@ -219,7 +219,7 @@ export function ClassroomView({
   return (
     <div className="space-y-6">
       {/* Lesson Control Bar */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
           <img
             src={ASSETS.teacherKarel}
@@ -231,14 +231,14 @@ export function ClassroomView({
             <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
               Ing. Karel Novotný · {mod?.title}
             </div>
-            <h1 className="text-lg font-bold text-slate-900 dark:text-slate-50 truncate">
+            <h1 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50 line-clamp-2 sm:truncate">
               {lesson.title}
             </h1>
           </div>
         </div>
 
         {/* 60-minute Timer + Controls */}
-        <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+        <div className="flex items-center gap-2 sm:gap-2.5 sm:shrink-0 flex-wrap min-w-0">
           <div
             className={`font-mono text-lg font-semibold tabular-nums px-3 py-1.5 rounded-lg border ${
               session.remainingSeconds <= 300 && session.phase !== 'summary'
@@ -261,7 +261,7 @@ export function ClassroomView({
               </button>
 
               {confirmEnd ? (
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
                   <button
                     onClick={() => {
                       setConfirmEnd(false);
@@ -293,7 +293,7 @@ export function ClassroomView({
       </div>
 
       {/* Phase Navigation Segmented Control */}
-      <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800/80 overflow-x-auto">
+      <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800/80 w-full max-w-full overflow-x-auto">
         {phases.map((p) => {
           const disabled = p.id === 'summary' && !session.lastAttempt;
           const active = session.phase === p.id;
@@ -317,7 +317,7 @@ export function ClassroomView({
       {/* PHASE 1: INTRO & ADAPTIVE REVIEW */}
       {session.phase === 'intro' && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5">
+          <div className="lg:col-span-8 min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-8 space-y-5">
             <div className="text-xs text-slate-500 dark:text-slate-400">
               {lesson.textbookRef} · Délka hodiny: 60 minut
             </div>
@@ -367,7 +367,7 @@ export function ClassroomView({
             </div>
           </div>
 
-          <div className="lg:col-span-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div className="lg:col-span-4 min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4">
             <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               Pravidla postupu učivem
             </h3>
@@ -383,8 +383,8 @@ export function ClassroomView({
       {/* PHASE 2: THEORY + INTERACTIVE DIAGRAM + LIVE AI TEACHER Q&A */}
       {session.phase === 'theory' && (
         <div className="grid lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-6">
+          <div className="lg:col-span-7 min-w-0 space-y-6">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-6">
               {lesson.sections.map((sec, idx) => (
                 <div
                   key={sec.heading}
@@ -397,7 +397,7 @@ export function ClassroomView({
                     {sec.content}
                   </p>
                   {sec.keyFormula && (
-                    <div className="mt-3 px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-mono text-xs sm:text-sm text-slate-900 dark:text-sky-300">
+                    <div className="mt-3 px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-mono text-xs sm:text-sm text-slate-900 dark:text-sky-300 overflow-x-auto break-words [overflow-wrap:anywhere]">
                       {sec.keyFormula}
                     </div>
                   )}
@@ -425,7 +425,7 @@ export function ClassroomView({
           </div>
 
           {/* Live AI Teacher Q&A */}
-          <div className="lg:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col max-h-[620px]">
+          <div className="lg:col-span-5 min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col max-h-[620px]">
             <div className="p-4 border-b border-slate-100 dark:border-slate-800">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Zeptejte se učitele v průběhu výkladu
@@ -458,10 +458,10 @@ export function ClassroomView({
                 session.chatMessages.map((msg) => (
                   <div
                     key={msg.id}
-                    className={`rounded-lg px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
+                    className={`rounded-lg px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] ${
                       msg.role === 'student'
-                        ? 'bg-sky-600 text-white ml-8'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 mr-4'
+                        ? 'bg-sky-600 text-white ml-4 sm:ml-8'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 mr-2 sm:mr-4'
                     }`}
                   >
                     {msg.text}
@@ -511,7 +511,7 @@ export function ClassroomView({
       {/* PHASE 3: QUIZ (90% INTERACTIVE TESTING) */}
       {session.phase === 'quiz' && currentQuestion && (
         <div className="max-w-3xl mx-auto space-y-5">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-8 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
               <span>
                 Otázka {session.quizIndex + 1} z {allQuestions.length} · {currentQuestion.topicTag}
@@ -550,9 +550,9 @@ export function ClassroomView({
                     key={idx}
                     onClick={() => handleSelectOption(currentQuestion, idx)}
                     disabled={isAnswered}
-                    className={`w-full text-left px-4 py-3 rounded-lg border text-sm transition-colors flex items-center justify-between gap-3 cursor-pointer disabled:cursor-default ${cls}`}
+                    className={`w-full text-left px-3.5 sm:px-4 py-3 rounded-lg border text-sm transition-colors flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 cursor-pointer disabled:cursor-default ${cls}`}
                   >
-                    <span>
+                    <span className="min-w-0 flex-1 break-words">
                       <strong className="font-mono mr-2">{String.fromCharCode(65 + idx)}.</strong>
                       {opt}
                     </span>
@@ -581,7 +581,7 @@ export function ClassroomView({
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   disabled={session.quizIndex === 0}
                   onClick={() =>
@@ -640,7 +640,7 @@ export function ClassroomView({
       {/* PHASE 4: OPEN-ENDED SOLUTION & CALCULATION WINDOW (AI EVALUATED) */}
       {session.phase === 'open' && (
         <div className="max-w-3xl mx-auto space-y-5">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-8 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
               <span>Úloha k vlastnímu řešení a výpočtu · {lesson.openTask.topicTag}</span>
               <button
@@ -686,7 +686,7 @@ export function ClassroomView({
               <button
                 onClick={handleEvaluateOpenTask}
                 disabled={evalLoading || session.openAnswerText.trim().length < 5}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
               >
                 {evalLoading ? (
                   <>
@@ -703,7 +703,7 @@ export function ClassroomView({
 
               <button
                 onClick={() => onFinishSession()}
-                className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
+                className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
               >
                 Ukončit a vyhodnotit hodinu
               </button>
@@ -716,7 +716,7 @@ export function ClassroomView({
                     <div className="text-xs text-slate-500 dark:text-slate-400">
                       Hodnocení Ing. Karla Novotného (AI)
                     </div>
-                    <div className="text-lg font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2 mt-0.5">
+                    <div className="text-lg font-bold text-slate-900 dark:text-slate-50 flex flex-wrap items-center gap-2 mt-0.5">
                       <span>{session.openEvaluation.verdict}</span>
                       <span className="font-mono tabular-nums text-sky-700 dark:text-sky-400">
                         {session.openEvaluation.score} %
@@ -725,11 +725,11 @@ export function ClassroomView({
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed break-words">
                   {session.openEvaluation.feedback}
                 </p>
 
-                <div className="rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <div className="rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 break-words">
                   <strong className="text-slate-900 dark:text-slate-100">Kontrola výpočtu:</strong>{' '}
                   {session.openEvaluation.calculationCheck}
                 </div>
@@ -739,7 +739,7 @@ export function ClassroomView({
                     <div className="text-xs font-semibold text-amber-700 dark:text-amber-400">
                       Body k zopakování v příští hodině:
                     </div>
-                    <ul className="list-disc pl-5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-1">
+                    <ul className="list-disc pl-5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-1 break-words">
                       {session.openEvaluation.mistakes.map((m, i) => (
                         <li key={i}>{m}</li>
                       ))}
@@ -747,7 +747,7 @@ export function ClassroomView({
                   </div>
                 )}
 
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400 break-words">
                   <strong className="text-slate-700 dark:text-slate-200">Tip do praxe:</strong>{' '}
                   {session.openEvaluation.followUpTip}
                 </p>
@@ -755,7 +755,7 @@ export function ClassroomView({
                 <div className="pt-2">
                   <button
                     onClick={() => onFinishSession()}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <span>Zobrazit celkovou známku za hodinu</span>
                     <ArrowRight className="w-4 h-4" />
@@ -769,13 +769,13 @@ export function ClassroomView({
 
       {/* PHASE 5: END-OF-LESSON EVALUATION */}
       {session.phase === 'summary' && attempt && (
-        <div className="max-w-3xl mx-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
+        <div className="max-w-3xl mx-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-6">
-            <div>
+            <div className="min-w-0">
               <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">
                 Závěrečné hodnocení hodiny · {attempt.lessonTitle}
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-50">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 break-words">
                 {attempt.mastered
                   ? 'Výborná práce — látka je zvládnuta!'
                   : 'Doporučujeme krátké zopakování před postupem'}
@@ -841,17 +841,17 @@ export function ClassroomView({
             {attempt.mastered && nextLesson ? (
               <button
                 onClick={() => onStartNextLesson(nextLesson.id)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold cursor-pointer"
               >
-                <span>Další lekce: {nextLesson.title}</span>
-                <ArrowRight className="w-4 h-4" />
+                <span className="min-w-0 break-words text-left">Další lekce: {nextLesson.title}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
             ) : (
               <button
                 onClick={() => onStartNextLesson(lesson.id)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold cursor-pointer"
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-4 h-4 shrink-0" />
                 <span>Zopakovat lekci se zaměřením na chyby</span>
               </button>
             )}

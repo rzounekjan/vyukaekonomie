@@ -40,7 +40,7 @@ export function DashboardView({
       {/* Hero Split Banner */}
       <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
         <div className="grid lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="min-w-0 lg:col-span-7 p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6">
             <div className="space-y-3">
               <div className="text-xs font-medium text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
                 <span>{state.profile.planMode === '6m' ? 'Intenzivní plán 6 měsíců' : 'Komplexní plán 12 měsíců'}</span>
@@ -104,56 +104,56 @@ export function DashboardView({
       </section>
 
       {/* 4-column KPI strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-5">
           <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Průměrná známka</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50">
+          <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50">
             {avgGrade}
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">
             {state.sessionHistory.length > 0
               ? `Z ${state.sessionHistory.length} hodnocených hodin`
               : 'Zatím bez známky'}
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+        <div className="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-5">
           <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Úspěšnost kvízů</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50">
+          <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50">
             {state.totalQuizAnswered > 0 ? `${quizAccuracy} %` : '—'}
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono tabular-nums">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono tabular-nums">
             {state.totalQuizCorrect} / {state.totalQuizAnswered} správně
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+        <div className="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-5">
           <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Celkový čas studia</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50">
+          <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50">
             {formatHoursMinutes(state.totalStudySeconds)}
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
-            <Flame className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-            <span>Série {state.streakDays} {state.streakDays === 1 ? 'den' : state.streakDays < 5 ? 'dny' : 'dní'}</span>
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
+            <Flame className="w-3.5 h-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <span className="truncate">Série {state.streakDays} {state.streakDays === 1 ? 'den' : state.streakDays < 5 ? 'dny' : 'dní'}</span>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+        <div className="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-5">
           <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Body a virtuální měna</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50">
+          <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50 break-words">
             {state.xp.toLocaleString('cs-CZ')} XP
           </div>
-          <div className="text-xs text-sky-700 dark:text-sky-400 mt-1 font-mono tabular-nums">
+          <div className="text-[11px] sm:text-xs text-sky-700 dark:text-sky-400 mt-1 font-mono tabular-nums break-words">
             {state.coins.toLocaleString('cs-CZ')} EK · Úroveň {level.level}
           </div>
         </div>
       </section>
 
       {/* Main 2-column content */}
-      <div className="grid lg:grid-cols-12 gap-6">
+      <div className="grid lg:grid-cols-12 gap-5 sm:gap-6">
         {/* Left: Module Roadmap + Recent Grades */}
-        <div className="lg:col-span-7 space-y-6">
-          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+        <div className="min-w-0 lg:col-span-7 space-y-5 sm:space-y-6">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Chronologický postup osnovami
@@ -197,7 +197,7 @@ export function DashboardView({
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100 mb-4">
               Nedávno vyhodnocené hodiny
             </h2>
@@ -211,9 +211,9 @@ export function DashboardView({
                   <thead>
                     <tr className="text-left text-xs text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800">
                       <th className="pb-2 font-medium">Lekce</th>
-                      <th className="pb-2 font-medium text-right">Výsledek</th>
-                      <th className="pb-2 font-medium text-right">Známka</th>
-                      <th className="pb-2 font-medium text-right hidden sm:table-cell">Doba</th>
+                      <th className="pb-2 font-medium text-right whitespace-nowrap">Výsledek</th>
+                      <th className="pb-2 font-medium text-right whitespace-nowrap">Známka</th>
+                      <th className="pb-2 font-medium text-right hidden sm:table-cell whitespace-nowrap">Doba</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -225,10 +225,10 @@ export function DashboardView({
                             {new Date(item.date).toLocaleDateString('cs-CZ')} · {item.mastered ? 'Zvládnuto' : 'K opakování'}
                           </div>
                         </td>
-                        <td className="py-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300 whitespace-nowrap">
                           {item.overallPercent} %
                         </td>
-                        <td className="py-2.5 text-right font-mono tabular-nums">
+                        <td className="py-2.5 pl-2 text-right font-mono tabular-nums whitespace-nowrap">
                           <span
                             className={
                               item.grade <= 2
@@ -238,10 +238,10 @@ export function DashboardView({
                                   : 'text-red-700 dark:text-red-400 font-semibold'
                             }
                           >
-                            {item.grade} ({getGradeLabel(item.grade)})
+                            {item.grade}<span className="hidden sm:inline"> ({getGradeLabel(item.grade)})</span>
                           </span>
                         </td>
-                        <td className="py-2.5 text-right font-mono tabular-nums text-slate-500 dark:text-slate-400 hidden sm:table-cell">
+                        <td className="py-2.5 text-right font-mono tabular-nums text-slate-500 dark:text-slate-400 hidden sm:table-cell whitespace-nowrap">
                           {Math.max(1, Math.round(item.durationSeconds / 60))} min
                         </td>
                       </tr>
@@ -254,8 +254,8 @@ export function DashboardView({
         </div>
 
         {/* Right: Daily Challenges + Virtual Company Snapshot */}
-        <div className="lg:col-span-5 space-y-6">
-          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+        <div className="min-w-0 lg:col-span-5 space-y-5 sm:space-y-6">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Denní výzvy
@@ -286,7 +286,7 @@ export function DashboardView({
                         {Math.min(ch.progress, ch.target)}/{ch.target}
                       </span>
                     </div>
-                    <div className="mt-2.5 flex items-center justify-between gap-3">
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
                         +{ch.rewardXp} XP · +{ch.rewardCoins} EK
                       </span>
@@ -315,22 +315,22 @@ export function DashboardView({
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2 min-w-0">
+                <Building2 className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100 truncate">
                   {state.company.name}
                 </h2>
               </div>
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono shrink-0">
                 Q{state.company.quarter}
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 break-words">
               {state.company.legalForm} · {state.company.industry}
             </p>
-            <div className="grid grid-cols-2 gap-4 text-sm mb-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 text-sm mb-4">
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">Hotovost na účtu</div>
                 <div className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">

@@ -23,8 +23,8 @@ export function LeaderboardView({ state, onClaimChallenge }: LeaderboardViewProp
       </div>
 
       {/* Level Card */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="min-w-0 space-y-1">
           <div className="text-xs text-slate-500 dark:text-slate-400">
             Aktuální úroveň studenta
           </div>
@@ -51,7 +51,7 @@ export function LeaderboardView({ state, onClaimChallenge }: LeaderboardViewProp
 
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* Leaderboard Table */}
-        <section className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+        <section className="lg:col-span-7 min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
           <div className="flex items-center gap-2 mb-4">
             <Trophy className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -63,11 +63,11 @@ export function LeaderboardView({ state, onClaimChallenge }: LeaderboardViewProp
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-left text-xs text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800">
-                  <th className="pb-2 font-medium w-10">#</th>
+                  <th className="pb-2 font-medium w-10 whitespace-nowrap">#</th>
                   <th className="pb-2 font-medium">Student</th>
-                  <th className="pb-2 font-medium text-right">Lekce</th>
-                  <th className="pb-2 font-medium text-right hidden sm:table-cell">Průměr</th>
-                  <th className="pb-2 font-medium text-right">Body (XP)</th>
+                  <th className="pb-2 font-medium text-right whitespace-nowrap px-2">Lekce</th>
+                  <th className="pb-2 font-medium text-right hidden sm:table-cell whitespace-nowrap px-2">Průměr</th>
+                  <th className="pb-2 font-medium text-right whitespace-nowrap pl-2">Body (XP)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -78,7 +78,7 @@ export function LeaderboardView({ state, onClaimChallenge }: LeaderboardViewProp
                       entry.isCurrentUser ? 'bg-sky-50/70 dark:bg-sky-950/30 font-semibold' : ''
                     }
                   >
-                    <td className="py-3 font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                    <td className="py-3 pr-2 font-mono tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
                       {idx + 1}.
                     </td>
                     <td className="py-3 pr-2">
@@ -90,13 +90,13 @@ export function LeaderboardView({ state, onClaimChallenge }: LeaderboardViewProp
                         {!entry.isCurrentUser && ' · simulovaný spolužák'}
                       </div>
                     </td>
-                    <td className="py-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                    <td className="py-3 px-2 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       {entry.masteredLessons}
                     </td>
-                    <td className="py-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300 hidden sm:table-cell">
+                    <td className="py-3 px-2 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300 hidden sm:table-cell whitespace-nowrap">
                       {entry.avgGrade > 0 ? entry.avgGrade.toFixed(2) : '—'}
                     </td>
-                    <td className="py-3 text-right font-mono tabular-nums text-sky-700 dark:text-sky-400">
+                    <td className="py-3 pl-2 text-right font-mono tabular-nums text-sky-700 dark:text-sky-400 whitespace-nowrap">
                       {entry.xp.toLocaleString('cs-CZ')}
                     </td>
                   </tr>
@@ -107,8 +107,8 @@ export function LeaderboardView({ state, onClaimChallenge }: LeaderboardViewProp
         </section>
 
         {/* Daily Challenges & Badges */}
-        <div className="lg:col-span-5 space-y-6">
-          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+        <div className="lg:col-span-5 min-w-0 space-y-6">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4">
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Dnešní výzvy
             </h2>
@@ -126,7 +126,7 @@ export function LeaderboardView({ state, onClaimChallenge }: LeaderboardViewProp
                     </span>
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{ch.description}</p>
-                  <div className="mt-2 flex items-center justify-between">
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
                       +{ch.rewardXp} XP · +{ch.rewardCoins} EK
                     </span>
@@ -151,9 +151,9 @@ export function LeaderboardView({ state, onClaimChallenge }: LeaderboardViewProp
             })}
           </section>
 
-          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-3">
             <div className="flex items-center gap-2">
-              <Award className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+              <Award className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Odznaky ({state.badges.length}/{BADGE_DEFS.length})
               </h2>
@@ -163,14 +163,14 @@ export function LeaderboardView({ state, onClaimChallenge }: LeaderboardViewProp
                 const earned = state.badges.includes(b.id);
                 return (
                   <div key={b.id} className={`py-2.5 flex items-center justify-between gap-3 ${earned ? '' : 'opacity-55'}`}>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-sm font-medium text-slate-900 dark:text-slate-100">
                         {b.name}
                       </div>
                       <div className="text-xs text-slate-500 dark:text-slate-400">{b.description}</div>
                     </div>
                     <span
-                      className={`text-xs font-mono shrink-0 ${
+                      className={`text-xs font-mono shrink-0 whitespace-nowrap ${
                         earned ? 'text-emerald-700 dark:text-emerald-400 font-semibold' : 'text-slate-400'
                       }`}
                     >

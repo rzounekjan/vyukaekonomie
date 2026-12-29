@@ -32,37 +32,37 @@ export function CurriculumView({
         </div>
 
         {/* 6m vs 12m Segmented Toggle */}
-        <div className="inline-flex items-center p-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 shrink-0 self-start">
+        <div className="flex w-full sm:w-auto sm:inline-flex items-center p-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 shrink-0">
           <button
             onClick={() => onChangePlanMode('6m')}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`flex-1 sm:flex-none px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               planMode === '6m'
                 ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            6 měsíců (intenzivní)
+            6 měsíců<span className="hidden sm:inline"> (intenzivní)</span>
           </button>
           <button
             onClick={() => onChangePlanMode('12m')}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`flex-1 sm:flex-none px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               planMode === '12m'
                 ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            12 měsíců (komplexní)
+            12 měsíců<span className="hidden sm:inline"> (komplexní)</span>
           </button>
         </div>
       </div>
 
       {/* Readiness strip */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-0.5">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-0.5 min-w-0">
           <div className="text-xs text-slate-500 dark:text-slate-400">
             Připravenost na zkoušku ({state.profile.targetExam})
           </div>
-          <div className="text-base font-semibold text-slate-900 dark:text-slate-100 font-mono tabular-nums">
+          <div className="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 font-mono tabular-nums break-words">
             {masteredCount} / {ALL_LESSONS.length} lekcí zvládnuto ·{' '}
             {planMode === '6m' ? '180 h (60 min denně / 6 měsíců)' : '360 h (60 min denně / 12 měsíců)'}
           </div>
@@ -82,8 +82,8 @@ export function CurriculumView({
             key={mod.id}
             className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
           >
-            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-baseline justify-between gap-2">
-              <div>
+            <div className="px-4 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-baseline justify-between gap-2">
+              <div className="min-w-0">
                 <div className="text-xs text-slate-500 dark:text-slate-400">
                   Modul {mod.order} · {planMode === '6m' ? mod.month6m : mod.month12m}
                 </div>
@@ -105,7 +105,7 @@ export function CurriculumView({
                 return (
                   <div
                     key={lesson.id}
-                    className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
                   >
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -140,7 +140,7 @@ export function CurriculumView({
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <button
                         onClick={() => setPreviewLesson(lesson)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer whitespace-nowrap"

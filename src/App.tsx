@@ -419,7 +419,7 @@ export default function App() {
     state.activeSession && state.activeSession.phase !== 'summary' ? state.activeSession : null;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:fixed lg:inset-y-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 z-30">
         <div className="h-14 px-5 flex items-center border-b border-slate-100 dark:border-slate-800">
@@ -480,12 +480,12 @@ export default function App() {
       </aside>
 
       {/* Main Content Shell */}
-      <div className="flex-1 lg:pl-60 flex flex-col min-h-screen min-w-0">
+      <div className="flex-1 lg:pl-60 flex flex-col min-h-screen min-w-0 w-full max-w-full">
         {/* Top Bar (3 zones max, <= 56px height) */}
-        <header className="sticky top-0 z-20 h-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-20 h-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <span
-              className="lg:hidden text-base font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0"
+              className="lg:hidden text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               EkonAkademie
@@ -495,11 +495,11 @@ export default function App() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => handleSetTheme(state.theme === 'dark' ? 'light' : 'dark')}
               aria-label="Přepnout světlý nebo tmavý režim"
-              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 cursor-pointer"
+              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 cursor-pointer shrink-0"
             >
               {state.theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -512,7 +512,7 @@ export default function App() {
                   startLesson(nextLesson.id);
                 }
               }}
-              className="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer font-mono tabular-nums"
+              className="px-3 sm:px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer font-mono tabular-nums"
             >
               {currentSessionRunning
                 ? `Hodina ${formatDuration(currentSessionRunning.remainingSeconds)}`
@@ -522,7 +522,7 @@ export default function App() {
         </header>
 
         {/* Main Viewport */}
-        <main className="flex-1 w-full max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
+        <main className="flex-1 w-full min-w-0 max-w-[1220px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-20 lg:pb-10">
           {view === 'dashboard' && (
             <DashboardView
               state={state}
@@ -605,14 +605,14 @@ export default function App() {
                 }
                 setView(item.id);
               }}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
+              className={`min-w-0 px-0.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
                 active
                   ? 'text-sky-600 dark:text-sky-400'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              <Icon className="w-4 h-4" />
-              <span className="truncate">{item.shortLabel}</span>
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="max-w-full truncate">{item.shortLabel}</span>
             </button>
           );
         })}

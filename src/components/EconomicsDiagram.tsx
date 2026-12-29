@@ -30,7 +30,7 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
     const cy = 200 - (eqP / 100) * 165;
 
     return (
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
             Interaktivní graf: Poptávka (D) a nabídka (S)
@@ -42,7 +42,7 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
 
         <svg
           viewBox="0 0 360 230"
-          className="w-full h-52 select-none"
+          className="w-full max-w-full overflow-hidden h-52 select-none"
           role="img"
           aria-label="Graf rovnováhy poptávky a nabídky"
         >
@@ -119,7 +119,7 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
             strokeLinecap="round"
           />
           <text
-            x={Math.min(325, 298 + demandShift * 1.1)}
+            x={Math.min(318, 298 + demandShift * 1.1)}
             y={Math.min(196, 185 - demandShift * 0.4)}
             className="fill-sky-600 dark:fill-sky-400 text-[12px] font-mono font-semibold"
           >
@@ -137,7 +137,7 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
             strokeLinecap="round"
           />
           <text
-            x={Math.max(48, 298 - supplyShift * 1.1)}
+            x={Math.min(318, Math.max(48, 298 - supplyShift * 1.1))}
             y={Math.max(30, 48 - supplyShift * 0.4)}
             className="fill-emerald-600 dark:fill-emerald-400 text-[12px] font-mono font-semibold"
           >
@@ -146,7 +146,12 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
 
           {/* Equilibrium point */}
           <circle cx={cx} cy={cy} r="5.5" className="fill-slate-900 dark:fill-white stroke-white dark:stroke-slate-900" strokeWidth="2" />
-          <text x={cx + 9} y={cy - 8} className="fill-slate-900 dark:fill-slate-100 text-[11px] font-mono font-semibold">
+          <text
+            x={cx > 300 ? cx - 9 : cx + 9}
+            y={cy - 8}
+            textAnchor={cx > 300 ? 'end' : 'start'}
+            className="fill-slate-900 dark:fill-slate-100 text-[11px] font-mono font-semibold"
+          >
             E
           </text>
         </svg>
@@ -200,7 +205,7 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
     const bepY = yOf(bepUnits * unitPrice);
 
     return (
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
             Interaktivní analýza bodu zvratu (BEP)
@@ -210,7 +215,7 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
           </span>
         </div>
 
-        <svg viewBox="0 0 360 225" className="w-full h-52 select-none" role="img" aria-label="Graf bodu zvratu">
+        <svg viewBox="0 0 360 225" className="w-full max-w-full overflow-hidden h-52 select-none" role="img" aria-label="Graf bodu zvratu">
           <line x1="48" y1="22" x2="48" y2="195" className="stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" />
           <line x1="48" y1="195" x2="328" y2="195" className="stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" />
           {/* Fixed Cost line */}
@@ -235,18 +240,23 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
             stroke="#dc2626"
             strokeWidth="2.5"
           />
-          <text x="275" y={Math.max(24, yOf(fixedCost + maxQ * unitVarCost) - 6)} className="fill-red-600 dark:fill-red-400 text-[10px] font-mono">
+          <text x="320" y={Math.max(24, yOf(fixedCost + maxQ * unitVarCost) - 6)} textAnchor="end" className="fill-red-600 dark:fill-red-400 text-[10px] font-mono">
             Náklady TC
           </text>
           {/* Total Revenue TR */}
           <line x1="48" y1="195" x2="323" y2={yOf(maxQ * unitPrice)} stroke="#059669" strokeWidth="2.5" />
-          <text x="275" y={Math.max(24, yOf(maxQ * unitPrice) + 12)} className="fill-emerald-600 dark:fill-emerald-400 text-[10px] font-mono">
+          <text x="320" y={Math.max(24, yOf(maxQ * unitPrice) + 12)} textAnchor="end" className="fill-emerald-600 dark:fill-emerald-400 text-[10px] font-mono">
             Výnosy TR
           </text>
           {/* Break-even point */}
           <line x1={bepX} y1={bepY} x2={bepX} y2="195" className="stroke-slate-400 dark:stroke-slate-500" strokeDasharray="3 3" />
           <circle cx={bepX} cy={bepY} r="5.5" className="fill-sky-600 stroke-white dark:stroke-slate-900" strokeWidth="2" />
-          <text x={bepX + 6} y={bepY - 8} className="fill-sky-700 dark:fill-sky-400 text-[11px] font-mono font-semibold">
+          <text
+            x={bepX > 220 ? bepX - 8 : bepX + 6}
+            y={Math.max(20, bepY - 8)}
+            textAnchor={bepX > 220 ? 'end' : 'start'}
+            className="fill-sky-700 dark:fill-sky-400 text-[11px] font-mono font-semibold"
+          >
             BEP ({bepUnits} ks)
           </text>
         </svg>
@@ -320,7 +330,7 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
     }).join(' ');
 
     return (
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
             Srovnání: Složené vs. jednoduché úročení
@@ -330,13 +340,13 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
           </span>
         </div>
 
-        <svg viewBox="0 0 360 220" className="w-full h-48 select-none" role="img" aria-label="Graf složeného úročení">
+        <svg viewBox="0 0 360 220" className="w-full max-w-full overflow-hidden h-48 select-none" role="img" aria-label="Graf složeného úročení">
           <line x1="44" y1="22" x2="44" y2="192" className="stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" />
           <line x1="44" y1="192" x2="328" y2="192" className="stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" />
           <polyline fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5 4" points={pointsSimple} />
           <polyline fill="none" stroke="#0284c7" strokeWidth="2.5" points={pointsCompound} />
           <text x="48" y="210" className="fill-slate-500 text-[10px] font-mono">0 let</text>
-          <text x="295" y="210" className="fill-slate-500 text-[10px] font-mono">{years} let</text>
+          <text x="325" y="210" textAnchor="end" className="fill-slate-500 text-[10px] font-mono">{years} let</text>
         </svg>
 
         <div className="grid sm:grid-cols-3 gap-4 mt-3 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs">
@@ -377,32 +387,32 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
 
   if (type === 'balance-sheet') {
     return (
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
         <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
           Schéma rozvahy (Aktiva = Pasiva)
         </h4>
         <div className="grid sm:grid-cols-2 gap-4 text-sm">
-          <div className="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
-            <div className="bg-slate-100 dark:bg-slate-800 px-3 py-2 font-semibold text-slate-900 dark:text-slate-100 flex justify-between">
-              <span>Aktiva (majetek)</span>
-              <span className="font-mono text-xs tabular-nums">1 300 000 Kč</span>
+          <div className="min-w-0 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div className="bg-slate-100 dark:bg-slate-800 px-3 py-2 font-semibold text-slate-900 dark:text-slate-100 flex justify-between gap-2">
+              <span className="min-w-0">Aktiva (majetek)</span>
+              <span className="shrink-0 whitespace-nowrap font-mono text-xs tabular-nums">1 300 000 Kč</span>
             </div>
             <div className="p-3 space-y-2 text-xs text-slate-600 dark:text-slate-300">
-              <div className="flex justify-between"><span>Dlouhodobý majetek (stroje, budovy)</span><span className="font-mono tabular-nums">650 000</span></div>
-              <div className="flex justify-between"><span>Zásoby materiálu a zboží</span><span className="font-mono tabular-nums">200 000</span></div>
-              <div className="flex justify-between"><span>Pohledávky za odběrateli</span><span className="font-mono tabular-nums">100 000</span></div>
-              <div className="flex justify-between"><span>Peníze na bankovním účtu</span><span className="font-mono tabular-nums">350 000</span></div>
+              <div className="flex justify-between gap-2"><span className="min-w-0">Dlouhodobý majetek (stroje, budovy)</span><span className="shrink-0 whitespace-nowrap font-mono tabular-nums">650 000</span></div>
+              <div className="flex justify-between gap-2"><span className="min-w-0">Zásoby materiálu a zboží</span><span className="shrink-0 whitespace-nowrap font-mono tabular-nums">200 000</span></div>
+              <div className="flex justify-between gap-2"><span className="min-w-0">Pohledávky za odběrateli</span><span className="shrink-0 whitespace-nowrap font-mono tabular-nums">100 000</span></div>
+              <div className="flex justify-between gap-2"><span className="min-w-0">Peníze na bankovním účtu</span><span className="shrink-0 whitespace-nowrap font-mono tabular-nums">350 000</span></div>
             </div>
           </div>
-          <div className="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
-            <div className="bg-slate-100 dark:bg-slate-800 px-3 py-2 font-semibold text-slate-900 dark:text-slate-100 flex justify-between">
-              <span>Pasiva (zdroje)</span>
-              <span className="font-mono text-xs tabular-nums">1 300 000 Kč</span>
+          <div className="min-w-0 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div className="bg-slate-100 dark:bg-slate-800 px-3 py-2 font-semibold text-slate-900 dark:text-slate-100 flex justify-between gap-2">
+              <span className="min-w-0">Pasiva (zdroje)</span>
+              <span className="shrink-0 whitespace-nowrap font-mono text-xs tabular-nums">1 300 000 Kč</span>
             </div>
             <div className="p-3 space-y-2 text-xs text-slate-600 dark:text-slate-300">
-              <div className="flex justify-between"><span>Základní kapitál a zisk (VK)</span><span className="font-mono tabular-nums text-emerald-700 dark:text-emerald-400">750 000</span></div>
-              <div className="flex justify-between"><span>Dlouhodobý bankovní úvěr (CK)</span><span className="font-mono tabular-nums text-amber-700 dark:text-amber-400">400 000</span></div>
-              <div className="flex justify-between"><span>Závazky k dodavatelům (CK)</span><span className="font-mono tabular-nums text-amber-700 dark:text-amber-400">150 000</span></div>
+              <div className="flex justify-between gap-2"><span className="min-w-0">Základní kapitál a zisk (VK)</span><span className="shrink-0 whitespace-nowrap font-mono tabular-nums text-emerald-700 dark:text-emerald-400">750 000</span></div>
+              <div className="flex justify-between gap-2"><span className="min-w-0">Dlouhodobý bankovní úvěr (CK)</span><span className="shrink-0 whitespace-nowrap font-mono tabular-nums text-amber-700 dark:text-amber-400">400 000</span></div>
+              <div className="flex justify-between gap-2"><span className="min-w-0">Závazky k dodavatelům (CK)</span><span className="shrink-0 whitespace-nowrap font-mono tabular-nums text-amber-700 dark:text-amber-400">150 000</span></div>
             </div>
           </div>
         </div>
@@ -418,7 +428,7 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
       { label: 'Čistý export (X − M)', pct: 5, color: 'bg-slate-600' },
     ];
     return (
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
         <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
           Orientační složení HDP výdajovou metodou (C + I + G + NX)
         </h4>
@@ -430,11 +440,11 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
         <div className="grid sm:grid-cols-2 gap-2.5 text-xs">
           {items.map((item) => (
             <div key={item.label} className="flex items-center justify-between gap-2 text-slate-700 dark:text-slate-300">
-              <span className="flex items-center gap-2">
-                <span className={`inline-block w-2.5 h-2.5 rounded-sm ${item.color}`} />
-                {item.label}
+              <span className="min-w-0 flex items-center gap-2">
+                <span className={`inline-block w-2.5 h-2.5 rounded-sm shrink-0 ${item.color}`} />
+                <span className="min-w-0">{item.label}</span>
               </span>
-              <span className="font-mono tabular-nums font-medium">{item.pct} %</span>
+              <span className="shrink-0 whitespace-nowrap font-mono tabular-nums font-medium">{item.pct} %</span>
             </div>
           ))}
         </div>
@@ -444,11 +454,11 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
 
   // business-cycle
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
       <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
         Fáze hospodářského cyklu a nástroje ČNB
       </h4>
-      <svg viewBox="0 0 360 150" className="w-full h-36 select-none" role="img" aria-label="Hospodářský cyklus">
+      <svg viewBox="0 0 360 150" className="w-full max-w-full overflow-hidden h-36 select-none" role="img" aria-label="Hospodářský cyklus">
         <line x1="25" y1="120" x2="340" y2="35" className="stroke-slate-300 dark:stroke-slate-700" strokeWidth="1.5" strokeDasharray="5 5" />
         <path
           d="M 25 110 C 70 110, 95 30, 145 30 C 195 30, 215 115, 260 110 C 300 105, 315 45, 340 30"
@@ -459,7 +469,7 @@ export function EconomicsDiagram({ type }: EconomicsDiagramProps) {
         <text x="122" y="20" className="fill-emerald-700 dark:fill-emerald-400 text-[10px] font-mono">Vrchol (brzdit inflaci)</text>
         <text x="40" y="95" className="fill-slate-600 dark:fill-slate-300 text-[10px] font-mono">Expanze</text>
         <text x="200" y="80" className="fill-red-600 dark:fill-red-400 text-[10px] font-mono">Recese</text>
-        <text x="225" y="130" className="fill-amber-700 dark:fill-amber-400 text-[10px] font-mono">Dno (snížit sazby)</text>
+        <text x="335" y="130" textAnchor="end" className="fill-amber-700 dark:fill-amber-400 text-[10px] font-mono">Dno (snížit sazby)</text>
       </svg>
     </div>
   );
