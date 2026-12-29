@@ -1,0 +1,35 @@
+name: CI — Kontrola a build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  check:
+    name: TypeScript & produkční build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Stažení repozitáře
+        uses: actions/checkout@v4
+
+      - name: Nastavení Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalace závislostí
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Kontrola typů (TypeScript)
+        run: npm run lint
+
+      - name: Produkční build (frontend + Express server)
+        run: npm run build

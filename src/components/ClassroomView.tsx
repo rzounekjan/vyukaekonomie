@@ -66,6 +66,20 @@ export function ClassroomView({
 
   const [confirmEnd, setConfirmEnd] = useState(false);
 
+  const parseApiJson = async (res: Response, fallbackError: string) => {
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error(
+        'Živý AI učitel vyžaduje spuštěný Node.js server s proměnnou GEMINI_API_KEY (na statickém GitHub Pages nejsou API endpointy dostupné).',
+      );
+    }
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || fallbackError);
+    }
+    return data;
+  };
+
   const handleAskTeacher = async () => {
     const trimmed = questionInput.trim();
     if (!trimmed || chatLoading) return;
@@ -97,10 +111,7 @@ export function ClassroomView({
           history: nextHistory.map((m) => ({ role: m.role, text: m.text })),
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Chyba při dotazu na učitele.');
-      }
+      const data = await parseApiJson(res, 'Chyba při dotazu na učitele.');
       onUpdateSession((prev) => ({
         ...prev,
         chatMessages: [
@@ -147,10 +158,7 @@ export function ClassroomView({
           weakAreas: pendingWeakTopics,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Nepodařilo se vygenerovat nové otázky.');
-      }
+      const data = await parseApiJson(res, 'Nepodařilo se vygenerovat nové otázky.');
       if (Array.isArray(data.questions) && data.questions.length > 0) {
         onUpdateSession((prev) => ({
           ...prev,
@@ -182,10 +190,7 @@ export function ClassroomView({
           studentAnswer: trimmed,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'AI učitel nemohl odpověď vyhodnotit.');
-      }
+      const data = await parseApiJson(res, 'AI učitel nemohl odpověď vyhodnotit.');
       onUpdateSession((prev) => ({
         ...prev,
         openEvaluation: data,
