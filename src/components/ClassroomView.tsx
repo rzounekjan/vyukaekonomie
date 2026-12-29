@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -22,7 +22,20 @@ import {
 import { getModuleById, getNextLesson } from '../data/curriculum';
 import { ASSETS } from '../data/assets';
 import { formatDuration, getGradeLabel } from '../utils/storage';
+import { apiUrl } from '../utils/api';
+import {
+  evaluateLocalOpenAnswer,
+  generateLocalTeacherReply,
+  pickLocalAdaptiveQuestions,
+} from '../utils/offlineTutor';
 import { EconomicsDiagram } from './EconomicsDiagram';
+
+class StaticHostingError extends Error {
+  constructor() {
+    super('STATIC_HOSTING');
+    this.name = 'StaticHostingError';
+  }
+}
 
 interface ClassroomViewProps {
   lesson: Lesson;
@@ -65,13 +78,30 @@ export function ClassroomView({
   const [quizGenError, setQuizGenError] = useState<string | null>(null);
 
   const [confirmEnd, setConfirmEnd] = useState(false);
+  const [backendMode, setBackendMode] = useState<'checking' | 'live' | 'static'>('checking');
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(apiUrl('/api/health'), { signal: controller.signal })
+      .then((res) => {
+        const ct = res.headers.get('content-type') || '';
+        if (res.ok && ct.includes('application/json')) {
+          setBackendMode('live');
+        } else {
+          setBackendMode('static');
+        }
+      })
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setBackendMode('static');
+      });
+    return () => controller.abort();
+  }, []);
 
   const parseApiJson = async (res: Response, fallbackError: string) => {
     const contentType = res.headers.get('content-type') || '';
-    if (!contentType.includes('application/json')) {
-      throw new Error(
-        'Živý AI učitel vyžaduje spuštěný Node.js server s proměnnou GEMINI_API_KEY (na statickém GitHub Pages nejsou API endpointy dostupné).',
-      );
+    if (!contentType.includes('application/json') || res.status === 404 || res.status === 405) {
+      throw new StaticHostingError();
     }
     const data = await res.json();
     if (!res.ok) {
@@ -98,8 +128,29 @@ export function ClassroomView({
     setQuestionInput('');
     setChatLoading(true);
 
+    const pushTeacherReply = (reply: string) => {
+      onUpdateSession((prev) => ({
+        ...prev,
+        chatMessages: [
+          ...prev.chatMessages,
+          {
+            id: `t-${Date.now()}`,
+            role: 'teacher',
+            text: reply,
+            timestamp: new Date().toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }),
+          },
+        ],
+      }));
+    };
+
+    if (backendMode === 'static') {
+      pushTeacherReply(generateLocalTeacherReply(lesson, trimmed, pendingWeakTopics));
+      setChatLoading(false);
+      return;
+    }
+
     try {
-      const res = await fetch('/api/ai/teacher', {
+      const res = await fetch(apiUrl('/api/ai/teacher'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -112,20 +163,15 @@ export function ClassroomView({
         }),
       });
       const data = await parseApiJson(res, 'Chyba při dotazu na učitele.');
-      onUpdateSession((prev) => ({
-        ...prev,
-        chatMessages: [
-          ...prev.chatMessages,
-          {
-            id: `t-${Date.now()}`,
-            role: 'teacher',
-            text: data.reply,
-            timestamp: new Date().toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }),
-          },
-        ],
-      }));
+      setBackendMode('live');
+      pushTeacherReply(data.reply);
     } catch (err) {
-      setChatError(err instanceof Error ? err.message : 'Nepodařilo se spojit s AI učitelem.');
+      if (err instanceof StaticHostingError) {
+        setBackendMode('static');
+        pushTeacherReply(generateLocalTeacherReply(lesson, trimmed, pendingWeakTopics));
+      } else {
+        setChatError(err instanceof Error ? err.message : 'Nepodařilo se spojit s AI učitelem.');
+      }
     } finally {
       setChatLoading(false);
     }
@@ -144,12 +190,30 @@ export function ClassroomView({
     onQuizAnswered(isCorrect);
   };
 
+  const addLocalQuestions = () => {
+    const existingIds = new Set(allQuestions.map((q) => q.id));
+    const localQuestions = pickLocalAdaptiveQuestions(lesson, existingIds, pendingWeakTopics);
+    if (localQuestions.length > 0) {
+      onUpdateSession((prev) => ({
+        ...prev,
+        customQuestions: [...prev.customQuestions, ...localQuestions],
+        quizIndex: allQuestions.length,
+      }));
+    } else {
+      setQuizGenError('V lokální bance učiva už nejsou žádné další nové otázky.');
+    }
+  };
+
   const handleGenerateAdaptiveQuiz = async () => {
     if (quizGenLoading) return;
     setQuizGenError(null);
+    if (backendMode === 'static') {
+      addLocalQuestions();
+      return;
+    }
     setQuizGenLoading(true);
     try {
-      const res = await fetch('/api/ai/quiz', {
+      const res = await fetch(apiUrl('/api/ai/quiz'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -159,6 +223,7 @@ export function ClassroomView({
         }),
       });
       const data = await parseApiJson(res, 'Nepodařilo se vygenerovat nové otázky.');
+      setBackendMode('live');
       if (Array.isArray(data.questions) && data.questions.length > 0) {
         onUpdateSession((prev) => ({
           ...prev,
@@ -167,7 +232,12 @@ export function ClassroomView({
         }));
       }
     } catch (err) {
-      setQuizGenError(err instanceof Error ? err.message : 'Chyba při generování adaptivního kvízu.');
+      if (err instanceof StaticHostingError) {
+        setBackendMode('static');
+        addLocalQuestions();
+      } else {
+        setQuizGenError(err instanceof Error ? err.message : 'Chyba při generování adaptivního kvízu.');
+      }
     } finally {
       setQuizGenLoading(false);
     }
@@ -177,9 +247,17 @@ export function ClassroomView({
     const trimmed = session.openAnswerText.trim();
     if (!trimmed || evalLoading) return;
     setEvalError(null);
+
+    if (backendMode === 'static') {
+      const localEval = evaluateLocalOpenAnswer(lesson, trimmed);
+      onUpdateSession((prev) => ({ ...prev, openEvaluation: localEval }));
+      onOpenEvaluated(localEval);
+      return;
+    }
+
     setEvalLoading(true);
     try {
-      const res = await fetch('/api/ai/evaluate', {
+      const res = await fetch(apiUrl('/api/ai/evaluate'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -191,13 +269,21 @@ export function ClassroomView({
         }),
       });
       const data = await parseApiJson(res, 'AI učitel nemohl odpověď vyhodnotit.');
+      setBackendMode('live');
       onUpdateSession((prev) => ({
         ...prev,
         openEvaluation: data,
       }));
       onOpenEvaluated(data);
     } catch (err) {
-      setEvalError(err instanceof Error ? err.message : 'Chyba při AI hodnocení odpovědi.');
+      if (err instanceof StaticHostingError) {
+        setBackendMode('static');
+        const localEval = evaluateLocalOpenAnswer(lesson, trimmed);
+        onUpdateSession((prev) => ({ ...prev, openEvaluation: localEval }));
+        onOpenEvaluated(localEval);
+      } else {
+        setEvalError(err instanceof Error ? err.message : 'Chyba při AI hodnocení odpovědi.');
+      }
     } finally {
       setEvalLoading(false);
     }
@@ -431,7 +517,9 @@ export function ClassroomView({
                 Zeptejte se učitele v průběhu výkladu
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Ing. Karel Novotný odpovídá přes Gemini AI podle aktuální látky.
+                {backendMode === 'static'
+                  ? 'Statický režim: odpovědi čerpají přímo z učebnice (pro živou Gemini AI je nutný Node.js server).'
+                  : 'Ing. Karel Novotný odpovídá přes Gemini AI podle aktuální látky.'}
               </p>
             </div>
 
@@ -624,7 +712,11 @@ export function ClassroomView({
                 ) : (
                   <Sparkles className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
                 )}
-                <span>Přidat 3 adaptivní otázky (AI)</span>
+                <span>
+                  {backendMode === 'static'
+                    ? 'Přidat 3 opakovací otázky z učiva'
+                    : 'Přidat 3 adaptivní otázky (AI)'}
+                </span>
               </button>
             </div>
 
@@ -696,7 +788,11 @@ export function ClassroomView({
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    <span>Vyhodnotit přes AI učitele</span>
+                    <span>
+                      {backendMode === 'static'
+                        ? 'Porovnat se vzorovým řešením'
+                        : 'Vyhodnotit přes AI učitele'}
+                    </span>
                   </>
                 )}
               </button>
@@ -714,7 +810,9 @@ export function ClassroomView({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="text-xs text-slate-500 dark:text-slate-400">
-                      Hodnocení Ing. Karla Novotného (AI)
+                      {backendMode === 'static'
+                        ? 'Lokální kontrola podle vzorového řešení'
+                        : 'Hodnocení Ing. Karla Novotného (AI)'}
                     </div>
                     <div className="text-lg font-bold text-slate-900 dark:text-slate-50 flex flex-wrap items-center gap-2 mt-0.5">
                       <span>{session.openEvaluation.verdict}</span>
@@ -725,7 +823,7 @@ export function ClassroomView({
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed break-words">
+                <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-wrap break-words">
                   {session.openEvaluation.feedback}
                 </p>
 

@@ -14,12 +14,14 @@ Repozitář obsahuje připravené GitHub Actions v `.github/workflows/`:
 2. V části **Build and deployment → Source** vyberte **GitHub Actions**.
 3. Po spuštění workflow **Nasazení na GitHub Pages** (záložka **Actions**) bude aplikace dostupná na vaší `github.io` adrese.
 
-> **Poznámka k AI funkcím:** Na statickém GitHub Pages běží plně lokálně celá aplikace (osnovy, teorie, interaktivní grafy, 60minutový časovač, kvízy s vysvětlením, virtuální firma, denní výzvy, žebříček, tmavý/světlý režim i export CSV/JSON). Živé endpointy Gemini AI (`/api/ai/teacher`, `/api/ai/evaluate`, `/api/ai/quiz`) vyžadují spuštěný Node.js server s proměnnou `GEMINI_API_KEY`.
+> **Poznámka k AI funkcím:** Bez připojeného backendu běží na GitHub Pages automaticky lokální režim z učebnice (odpovědi ze sekcí lekce, kontrola výpočtů podle vzoru a opakovací otázky z vestavěné banky). Pro **skutečnou živou Gemini AI přímo na vašem GitHub Pages webu** postupujte podle 3 kroků níže.
 
-## Plný provoz včetně živého AI učitele (Node.js)
+## Plný provoz včetně živého AI učitele (zdarma)
 
-### Varianta A: Cloud hosting zdarma (Render)
-Repozitář obsahuje `render.yaml`. Na [Render.com](https://render.com) vyberte **New → Blueprint**, připojte tento repozitář a v prostředí nastavte tajnou proměnnou `GEMINI_API_KEY` (nikdy ji nenahrávejte do GitHubu).
+### Propojení GitHub Pages se živou Gemini AI (Render, 3 kroky)
+1. Na [Render.com](https://render.com) vytvořte bezplatný účet, klikněte na **New → Blueprint** a vyberte tento GitHub repozitář (použije připravený `render.yaml`).
+2. V Renderu doplňte proměnnou prostředí `GEMINI_API_KEY` (zdarma z [Google AI Studio](https://aistudio.google.com/apikey); nikdy ji nedávejte do GitHubu) a zkopírujte vygenerovanou URL serveru (např. `https://ekonakademie.onrender.com`).
+3. Na GitHubu otevřete **Settings → Secrets and variables → Actions → Variables**, přidejte proměnnou `VITE_API_BASE_URL` s tou URL adresou a znovu spusťte workflow **Nasazení na GitHub Pages**. Server už má povolené CORS pro všechny `*.github.io` adresy.
 
 ### Varianta B: Docker (Cloud Run / Railway / Fly.io)
 Soubor `Dockerfile` sestaví kompletní Express server i frontend:
